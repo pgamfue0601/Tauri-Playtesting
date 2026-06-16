@@ -14,8 +14,6 @@ export default function CardDetails() {
     const printings = await card.getPrints();
     setPrints(printings);
     setCardData(card);
-    console.log(card);
-    console.log(printings);
   };
   const handlePrintChange = async (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedPrintId = event.target.value;

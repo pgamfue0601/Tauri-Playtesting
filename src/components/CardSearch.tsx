@@ -16,7 +16,6 @@ export default function CardSearch() {
       "data",
       (card) => {
         setCards((prevCards) => [...prevCards, card]);
-        console.log(card);
       },
     );
   };

@@ -30,7 +30,6 @@ export default function Welcome() {
         phone: string;
       }[] = await db.select("SELECT * FROM users");
       setUsers(users);
-      console.log(users);
     }
   }
 
