@@ -5,10 +5,6 @@ import { Link } from "react-router";
 
 export default function CardSearch() {
   const [cards, setCards] = useState<object[]>([]);
-  const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
-  const toggleCardFace = (cardId: string) => {
-    setFlippedCards((prev) => ({ ...prev, [cardId]: !prev[cardId] }));
-  };
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     if (cards.length > 0) {
       setCards([]);
@@ -16,7 +12,7 @@ export default function CardSearch() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const cardName = formData.get("card-name") as string;
-    const searchResults = await Scry.Cards.search(`name:${cardName}`).on(
+    Scry.Cards.search(`name:${cardName}`).on(
       "data",
       (card) => {
         setCards((prevCards) => [...prevCards, card]);
